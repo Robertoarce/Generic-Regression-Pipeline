@@ -1,0 +1,158 @@
+# ============== PROJECT INFORMATION ==============
+project_name: "Simple Regression Pipeline"
+target: "target"  # Name of the target column in your dataset
+description: "A simple regression pipeline for predicting continuous values"
+
+# ============== DATA CONFIGURATION ==============
+data:
+  source_path: "data/sample_regression_data.csv"  # Path to your dataset
+  random_state: 42  # Random seed for reproducibility
+  test_size: 0.2    # Fraction of data for testing (20%)
+  val_size: 0.1     # Fraction of data for validation (10%)
+
+# ============== FEATURE DEFINITIONS ==============
+# Specify which columns are numeric or categorical
+features:
+  numeric: ["feature_1", "feature_2", "feature_3", "feature_4", "feature_5"]
+  categorical: []  # List any categorical features here
+
+# ============== MODEL SELECTION ==============
+models:
+  enabled: ["RandomForest"]  # Models to train
+  compare: false  # Set to true to train and compare multiple models
+
+# ============== PREPROCESSING ==============
+preprocessing:
+  handle_missing: true  # Automatically handle missing values
+  impute_strategy: "mean"  # Strategy: "mean", "median", or "most_frequent"
+  scaling:
+    enabled: true  # Scale numeric features
+    method: "StandardScaler"  # "StandardScaler" or "MinMaxScaler"
+
+# ============== CROSS-VALIDATION ==============
+cross_validation:
+  enabled: true  # Perform k-fold cross-validation
+  n_folds: 5  # Number of folds
+
+# ============== HYPERPARAMETER TUNING ==============
+hyperparameter_tuning:
+  enabled: false  # Enable hyperparameter search
+  method: "RandomizedSearchCV"  # "RandomizedSearchCV" or "GridSearchCV"
+  n_iter: 20  # Number of parameter combinations to try (for RandomizedSearchCV)
+  cv_folds: 5  # Number of folds for tuning
+  scoring: "neg_root_mean_squared_error"  # Metric to optimize
+
+# ============== FEATURE SELECTION ==============
+feature_selection:
+  enabled: false  # Enable automatic feature selection
+  method: "SelectKBest"  # "SelectKBest" or "RFE"
+  k: 10  # Number of features to select
+  score_func: "f_regression"  # "f_regression" or "mutual_info_regression"
+
+# ============== INTERPRETABILITY ==============
+interpretability:
+  enabled: false  # Enable model interpretability analysis
+  permutation_importance: false  # Calculate permutation feature importance
+  validation_curves: false  # Generate validation curves
+  partial_dependence: false  # Generate partial dependence plots
+  plot_dir: "./plots/"  # Directory to save plots
+  top_n_features: 10  # Number of top features to analyze
+
+# ============== MODEL PERSISTENCE ==============
+model_persistence:
+  enabled: true  # Save trained models
+  save_dir: "./models/"  # Directory to save models
+
+# ============== EXPERIMENT TRACKING ==============
+experiment_tracking:
+  enabled: false  # Enable Weights & Biases tracking
+  platform: "wandb"
+  project: "regression-pipeline"
+  entity: null  # Your W&B username or team
+  run_name: null  # Auto-generated if null
+  tags: ["regression", "ml-pipeline"]
+
+# ============== MODEL DEFINITIONS ==============
+# Define available models and their parameters
+model_definitions:
+  
+  # Random Forest Regressor
+  RandomForest:
+    class_name: "RandomForestRegressor"
+    module: "sklearn.ensemble"
+    init_params:
+      n_estimators: 100
+      max_depth: null  # No limit
+      min_samples_split: 2
+      min_samples_leaf: 1
+      n_jobs: -1  # Use all CPU cores
+    param_grid:  # For hyperparameter tuning
+      regressor__n_estimators: [50, 100, 200]
+      regressor__max_depth: [10, 20, null]
+      regressor__min_samples_split: [2, 5, 10]
+      regressor__min_samples_leaf: [1, 2, 4]
+  
+  # Gradient Boosting Regressor
+  GradientBoosting:
+    class_name: "GradientBoostingRegressor"
+    module: "sklearn.ensemble"
+    init_params:
+      n_estimators: 100
+      learning_rate: 0.1
+      max_depth: 3
+      subsample: 0.8
+  
+  # Linear Regression
+  LinearRegression:
+    class_name: "LinearRegression"
+    module: "sklearn.linear_model"
+    init_params:
+      n_jobs: -1
+  
+  # Ridge Regression (L2 regularization)
+  Ridge:
+    class_name: "Ridge"
+    module: "sklearn.linear_model"
+    init_params:
+      alpha: 1.0  # Regularization strength
+  
+  # Lasso Regression (L1 regularization)
+  Lasso:
+    class_name: "Lasso"
+    module: "sklearn.linear_model"
+    init_params:
+      alpha: 1.0
+      max_iter: 1000
+  
+  # XGBoost Regressor (requires xgboost package)
+  XGBoost:
+    class_name: "XGBRegressor"
+    module: "xgboost"
+    init_params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+  
+  # LightGBM Regressor (requires lightgbm package)
+  LightGBM:
+    class_name: "LGBMRegressor"
+    module: "lightgbm"
+    init_params:
+      n_estimators: 100
+      max_depth: -1
+      learning_rate: 0.1
+      num_leaves: 31
+      subsample: 0.8
+      verbose: -1
+  
+  # Support Vector Regressor
+  SVR:
+    class_name: "SVR"
+    module: "sklearn.svm"
+    init_params:
+      C: 1.0
+      kernel: "rbf"
+      epsilon: 0.1
+

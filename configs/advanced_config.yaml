@@ -1,0 +1,129 @@
+# ============== ADVANCED CONFIGURATION EXAMPLE ==============
+# This configuration demonstrates all advanced features:
+# - Hyperparameter tuning
+# - Feature selection
+# - Permutation feature importance
+# - Validation curves
+# - Partial dependence plots
+
+# ============== PROJECT INFORMATION ==============
+project_name: "Advanced Regression Pipeline"
+target: "target"
+description: "Advanced regression with hyperparameter tuning and interpretability"
+
+# ============== DATA CONFIGURATION ==============
+data:
+  source_path: "data/sample_regression_data.csv"
+  random_state: 42
+  test_size: 0.2
+  val_size: 0.1
+
+# ============== FEATURE DEFINITIONS ==============
+features:
+  numeric: ["feature_1", "feature_2", "feature_3", "feature_4", "feature_5"]
+  categorical: []
+
+# ============== MODEL SELECTION ==============
+models:
+  enabled: ["RandomForest"]
+  compare: false
+
+# ============== PREPROCESSING ==============
+preprocessing:
+  handle_missing: true
+  impute_strategy: "mean"
+  scaling:
+    enabled: true
+    method: "StandardScaler"
+
+# ============== CROSS-VALIDATION ==============
+cross_validation:
+  enabled: false  # Disabled because hyperparameter tuning includes CV
+  n_folds: 5
+
+# ============== HYPERPARAMETER TUNING ==============
+hyperparameter_tuning:
+  enabled: true  # ✅ Enable hyperparameter search
+  method: "RandomizedSearchCV"  # or "GridSearchCV"
+  n_iter: 10  # Try 10 parameter combinations
+  cv_folds: 3  # 3-fold CV for speed
+  scoring: "neg_root_mean_squared_error"
+
+# ============== FEATURE SELECTION ==============
+feature_selection:
+  enabled: false  # ✅ Enable automatic feature selection
+  method: "SelectKBest"  # or "RFE"
+  k: 3  # Select top 3 features
+  score_func: "f_regression"  # or "mutual_info_regression"
+
+# ============== INTERPRETABILITY ==============
+interpretability:
+  enabled: true  # ✅ Enable model analysis
+  permutation_importance: true  # ✅ Calculate feature importance
+  validation_curves: true  # ✅ Generate validation curves
+  partial_dependence: true  # ✅ Generate PDP plots
+  plot_dir: "./plots/"
+  top_n_features: 5
+
+# ============== MODEL PERSISTENCE ==============
+model_persistence:
+  enabled: true
+  save_dir: "./models/"
+
+# ============== EXPERIMENT TRACKING ==============
+experiment_tracking:
+  enabled: false
+  platform: "wandb"
+  project: "advanced-regression"
+  entity: null
+  run_name: "advanced_test"
+  tags: ["advanced", "tuned", "interpreted"]
+
+# ============== MODEL DEFINITIONS ==============
+model_definitions:
+  
+  RandomForest:
+    class_name: "RandomForestRegressor"
+    module: "sklearn.ensemble"
+    init_params:
+      n_estimators: 100
+      random_state: 42
+      n_jobs: -1
+    param_grid:
+      regressor__n_estimators: [50, 100, 150]
+      regressor__max_depth: [5, 10, 15]
+      regressor__min_samples_split: [2, 5]
+  
+  GradientBoosting:
+    class_name: "GradientBoostingRegressor"
+    module: "sklearn.ensemble"
+    init_params:
+      n_estimators: 100
+      learning_rate: 0.1
+      random_state: 42
+    param_grid:
+      regressor__n_estimators: [50, 100, 150]
+      regressor__learning_rate: [0.05, 0.1, 0.2]
+      regressor__max_depth: [3, 5, 7]
+  
+  XGBoost:
+    class_name: "XGBRegressor"
+    module: "xgboost"
+    init_params:
+      n_estimators: 100
+      learning_rate: 0.1
+      random_state: 42
+    param_grid:
+      regressor__n_estimators: [50, 100, 150]
+      regressor__max_depth: [3, 5, 7]
+      regressor__learning_rate: [0.05, 0.1, 0.2]
+  
+  Ridge:
+    class_name: "Ridge"
+    module: "sklearn.linear_model"
+    init_params:
+      alpha: 1.0
+      random_state: 42
+    param_grid:
+      regressor__alpha: [0.1, 1.0, 10.0, 100.0]
+

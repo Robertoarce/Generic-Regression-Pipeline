@@ -19,3 +19,6 @@ lightgbm>=3.2.0
 # Optional: Utilities
 tqdm>=4.62.0
 
+# Optional: Visualization (for interpretability)
+matplotlib>=3.5.0
+
